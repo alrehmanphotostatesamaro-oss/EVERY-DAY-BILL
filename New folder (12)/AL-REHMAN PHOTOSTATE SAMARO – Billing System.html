@@ -29,7 +29,57 @@ th{background:var(--b);color:#fff;font-weight:600;font-size:13px}td.n,th.n{text-
 .line input,.line select{width:100%}
 #toast{position:fixed;right:16px;bottom:16px;z-index:9}#toast div{background:var(--bd);color:#fff;padding:10px 14px;border-left:4px solid var(--g);margin-top:6px;border-radius:4px}#toast .e{border-color:var(--r)}
 canvas{width:100%;height:220px}
-@media(max-width:800px){aside{position:static;width:auto}nav{display:flex;flex-wrap:wrap}nav button{width:auto}main{margin:0;padding:10px}.line{grid-template-columns:1fr 1fr}}
+:root{color-scheme:light}
+[data-t=dark]{color-scheme:dark}
+html{scroll-behavior:smooth}
+body{min-width:320px}
+button,input,select{touch-action:manipulation}
+button{min-height:40px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+nav button{min-height:42px}
+.line{align-items:center}.line-head{display:grid;grid-template-columns:1.1fr 1.1fr 1.6fr .7fr .8fr .9fr auto;gap:6px;margin:8px 0 4px;color:var(--m);font-size:12px;font-weight:600}.line-head span:nth-child(n+4):nth-child(-n+6){text-align:right}
+.line>*{min-width:0}
+.line input[readonly]{background:var(--bg);font-weight:700;text-align:right}
+.card{box-shadow:0 2px 8px rgba(16,38,107,.045)}
+.stat{min-width:0}
+.stat b{overflow-wrap:anywhere}
+.tw{-webkit-overflow-scrolling:touch}
+@media(min-width:801px){aside{position:fixed}main{min-height:100vh}}
+@media(max-width:800px){
+aside{position:sticky;top:0;z-index:5;width:auto;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+aside .logo{display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;padding:0 0 8px;margin:0 0 6px}
+aside img{width:42px;height:42px}
+aside h1{font-size:16px;letter-spacing:.4px;margin:0}
+aside h2{font-size:11px}
+aside small{display:none}
+.line-head{display:none}nav{display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+nav button{width:auto;flex:0 0 auto;padding:8px 11px;white-space:nowrap}
+aside>.btn{margin-top:6px!important}
+main{margin:0;padding:12px 10px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}
+.card{padding:12px}
+.row{gap:8px}
+.row>div{flex:1 1 150px;min-width:0}
+.row input,.row select{width:100%;min-height:42px}
+.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.line input,.line select{min-height:42px}
+.line input[data-f=desc]{grid-column:1/-1}
+.line input[data-f=amt]{font-weight:700}
+}
+@media(max-width:420px){
+main{padding:10px 8px}
+.stat{padding:10px}
+.stat b{font-size:17px}
+.line{gap:6px}
+button.btn{padding:9px 10px}
+}
+@media print{
+aside,#toast,button,input,select,.np{display:none!important}
+main{margin:0;padding:0;max-width:none}
+.card{border:0;box-shadow:none;padding:0}
+body{background:#fff;color:#000}
+th{background:#e8eaf0!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style></head><body>
 <aside><div class="logo"><img id="lg" alt=""><h1 id="sn"></h1><h2 id="ss"></h2><small>Photocopy | Printing | Composing | Coating | Binding</small></div>
 <nav id="nav"></nav><button class="btn gh sm" style="color:#fff;margin-top:10px" onclick="toggleTheme()">Light / Dark</button></aside>
@@ -83,12 +133,12 @@ const cs=Object.keys(db.services);
 $("m").innerHTML=`<div class="card"><h3>${ed?"Edit Bill #"+ed.no:"New Bill #"+db.seq}</h3>
 <div class="row"><div><label>Customer name</label><input id="cn" list="cl" autocomplete="off" value="${esc(d.cname)}" style="width:240px"><datalist id="cl">${db.customers.map(c=>`<option value="${esc(c.name)}">`).join("")}</datalist></div>
 <div><label>Phone (optional)</label><input id="ph" value="${esc(d.phone)}"></div><div><label>Date</label><input type=date id="dt" value="${d.date}"></div><div id="cinfo" style="color:var(--m)"></div></div>
-<div id="ls"></div><button class="btn gh" onclick="addLine()">+ Add Another Service</button>
+<div class="line-head" aria-hidden="true"><span>Category</span><span>Service</span><span>Work details</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span></div><div id="ls"></div><button class="btn gh" onclick="addLine()">+ Add Another Service</button>
 <div class="row" style="margin-top:12px"><div><label>Discount</label><input id="di" type=number min=0 step=any value="${d.disc}" style="width:110px"></div><div><label>Paid now (0 = full udhaar)</label><input id="pd" type=number min=0 step=any value="${d.paid}" style="width:140px"></div>
 <div><label>Grand total</label><b id="gt" style="font-size:22px;color:var(--b)">0</b></div><div><label>Balance</label><b id="bl" style="font-size:22px">0</b></div></div>
 <div class="row"><button class="btn" onclick="saveBill(0)">Save Bill</button><button class="btn gold" onclick="saveBill(1)">Save &amp; Print</button><button class="btn gh" onclick="clearBill()">Clear Form</button>${ed?`<button class="btn gh" onclick="st.edit=null;st.draft=null;go('reg')">Cancel edit</button>`:""}</div></div>`;
 drawLines();["cn","ph","dt","di","pd"].forEach(i=>$(i).addEventListener("input",sync));$("cn").addEventListener("change",cInfo);cInfo();calc();$("cn").focus()};
-function drawLines(){const cs=Object.keys(db.services);$("ls").innerHTML=st.draft.lines.map((l,i)=>`<div class="line" data-i="${i}"><select data-f=cat>${cs.map(c=>`<option${c==l.cat?" selected":""}>${esc(c)}</option>`).join("")}</select><select data-f=sub><option value=""></option>${(db.services[l.cat]||[]).map(s=>`<option${s==l.sub?" selected":""}>${esc(s)}</option>`).join("")}</select><input data-f=desc placeholder="Work details" value="${esc(l.desc)}"><input data-f=qty type=number min=0 step=any placeholder="Qty" value="${l.qty}"><input data-f=rate type=number min=0 step=any placeholder="Rate" value="${l.rate}" title="${l.sub&&lastRate(l.cat,l.sub)?"Last rate: "+lastRate(l.cat,l.sub):""}"><input readonly value="${r2(num(l.qty)*num(l.rate))}" data-f=amt><button class="btn red sm" onclick="rmLine(${i})">✕</button></div>`).join("");
+function drawLines(){const cs=Object.keys(db.services);$("ls").innerHTML=st.draft.lines.map((l,i)=>`<div class="line" data-i="${i}"><select data-f=cat aria-label="Service category" title="Service category">${cs.map(c=>`<option${c==l.cat?" selected":""}>${esc(c)}</option>`).join("")}</select><select data-f=sub aria-label="Service" title="Service"><option value=""></option>${(db.services[l.cat]||[]).map(s=>`<option${s==l.sub?" selected":""}>${esc(s)}</option>`).join("")}</select><input data-f=desc aria-label="Work details" placeholder="Work details" value="${esc(l.desc)}"><input data-f=qty aria-label="Quantity" type=number min=0 step=any placeholder="Qty" value="${l.qty}"><input data-f=rate aria-label="Rate" type=number min=0 step=any placeholder="Rate" value="${l.rate}" title="${l.sub&&lastRate(l.cat,l.sub)?"Last rate: "+lastRate(l.cat,l.sub):""}"><input readonly aria-label="Line amount" value="${r2(num(l.qty)*num(l.rate))}" data-f=amt><button class="btn red sm" aria-label="Remove service line ${i+1}" title="Remove service line" onclick="rmLine(${i})">✕</button></div>`).join("");
 document.querySelectorAll(".line").forEach(row=>{const i=+row.dataset.i;row.querySelectorAll("[data-f]").forEach(el=>{const f=el.dataset.f;if(f=="amt")return;el.addEventListener("input",()=>{const l=st.draft.lines[i];l[f]=el.value;if(f=="cat"){l.sub="";drawLines()}if(f=="sub"&&!l.rate){l.rate=lastRate(l.cat,l.sub);drawLines()}row.querySelector("[data-f=amt]")&&(row.querySelector("[data-f=amt]").value=r2(num(l.qty)*num(l.rate)));calc();persist()});el.addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();const all=[...document.querySelectorAll("#m input:not([readonly]),#m select")],n=all[all.indexOf(el)+1];n&&n.focus()}})})})}
 const persist=()=>{try{sessionStorage.setItem("draft",JSON.stringify(st.draft))}catch(e){}};
 function sync(){const d=st.draft;d.cname=$("cn").value;d.phone=$("ph").value;d.date=$("dt").value;d.disc=$("di").value;d.paid=$("pd").value;calc();persist()}
