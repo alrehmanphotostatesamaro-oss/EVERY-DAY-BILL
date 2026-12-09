@@ -1,16 +1,237 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=New%20folder%20(12)/AL-REHMAN%20PHOTOSTATE%20SAMARO%20%E2%80%93%20Billing%20System.html">
-  <title>Al-Rehman Photostate Samaro · Billing</title>
-  <script>location.replace("New%20folder%20(12)/AL-REHMAN%20PHOTOSTATE%20SAMARO%20%E2%80%93%20Billing%20System.html");</script>
-  <style>body{font:16px/1.5 system-ui,sans-serif;margin:10vh auto;padding:24px;max-width:620px;color:#1b2233}a{color:#1a3a8f}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al-Rehman Photostate Samaro – Every Bill</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mut:#667085;--line:#e3e8f0;--pri:#0b5ed7;--priink:#fff;--ok:#12a150;--bad:#d92d20;--head:#0b3b8c;--headink:#fff;--row:#f8faff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1420;--card:#171f2f;--ink:#eaf0fb;--mut:#98a4b8;--line:#2a3550;--pri:#4d8dff;--priink:#06122b;--head:#12306b;--row:#1b2538}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1420;--card:#171f2f;--ink:#eaf0fb;--mut:#98a4b8;--line:#2a3550;--pri:#4d8dff;--priink:#06122b;--head:#12306b;--row:#1b2538}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+header{background:var(--head);color:var(--headink);text-align:center;padding:18px 12px}
+header h1{margin:0;font-size:clamp(20px,5vw,30px);letter-spacing:.5px}
+header p{margin:4px 0 0;opacity:.85;font-size:14px;letter-spacing:2px}
+main{max-width:980px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.status{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:6px}
+.dot.on{background:var(--ok)}.dot.off{background:var(--bad)}
+form{display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+input:focus,select:focus{outline:2px solid var(--pri);outline-offset:0}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:600;background:var(--pri);color:var(--priink)}
+button.ghost{background:transparent;color:var(--pri);border:1px solid var(--line)}
+button.del{background:transparent;color:var(--bad);padding:6px 8px;font-size:14px}
+.preview{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.preview b{color:var(--ink)}
+.tools{display:flex;gap:10px;margin-bottom:10px}
+.tools input{flex:1}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:880px}
+th{background:var(--head);color:var(--headink);padding:10px;text-align:left;font-size:13px;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);font-size:15px}
+th.n,td.n{text-align:right}
+tr.main{cursor:pointer}tr.main:hover td{background:var(--row)}
+tr.sub td{background:var(--row);font-size:13px;color:var(--mut)}
+tfoot td{font-weight:700;background:var(--row);border-top:2px solid var(--head)}
+.d{white-space:nowrap;font-size:13px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:26px 0}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0}
+.payform{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.payform h2{grid-column:1/-1;margin:0;font-size:15px}
+button.pay{background:var(--ok);color:#fff}
+.ok{color:var(--ok)}.bk{color:var(--bad);font-weight:700}
+@media (max-width:640px){.payform{grid-template-columns:1fr 1fr}.payform .pn,.payform button{grid-column:1/-1}}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+#oth{display:none;grid-column:1/-1}
+@media (max-width:640px){form{grid-template-columns:1fr 1fr}form .nm,form .pt,form button{grid-column:1/-1}}
+@media print{header p,.card:first-of-type,.tools,.status,button,.sub{display:none!important}body{background:#fff;color:#000}}
+</style>
 </head>
 <body>
-  <h1>Al-Rehman Photostate Samaro</h1>
-  <p>Opening the billing system…</p>
-  <p>If it does not open automatically, <a href="New%20folder%20(12)/AL-REHMAN%20PHOTOSTATE%20SAMARO%20%E2%80%93%20Billing%20System.html">open the billing system</a>.</p>
+<header><h1>AL-REHMAN PHOTOSTATE SAMARO</h1><p>EVERY BILL</p></header>
+<main>
+  <div class="card">
+    <div class="status"><span><span id="dot" class="dot"></span><span id="stat">Connecting…</span></span><span id="who"></span></div>
+    <form id="f" autocomplete="off">
+      <div class="nm"><label for="nm">Customer Name</label><input id="nm" list="names" required placeholder="e.g. Ahmed Ali"><datalist id="names"></datalist></div>
+      <div class="pt"><label for="p">Particular</label><select id="p">
+        <option value="Copy" data-r="10">Copy — 10</option>
+        <option value="Print" data-r="20">Print — 20</option>
+        <option value="Color Print Simple" data-r="30">Color Print Simple — 30</option>
+        <option value="Hard Color Print" data-r="">Hard Color Print — Manual rate</option>
+        <option value="Green Page Legal" data-r="30">Green Page Legal — 30</option>
+        <option value="Composing" data-r="">Composing — Manual rate</option>
+        <option value="__other" data-r="">Other (manual add)</option>
+      </select></div>
+      <div id="oth"><label for="po">Other Particular Name</label><input id="po" placeholder="e.g. Lamination, Scan, Binding"></div>
+      <div><label for="q">Quantity</label><input id="q" type="number" min="0" step="any" inputmode="decimal" required placeholder="0"></div>
+      <div><label for="r">Rate</label><input id="r" type="number" min="0" step="any" inputmode="decimal" required placeholder="0"></div>
+      <div><label for="pd">Paid (Paisa Diya)</label><input id="pd" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+      <button type="submit">Add Bill</button>
+      <div class="preview" id="pv">Total Amount: <b>0</b></div>
+    </form>
+    <div class="hint">Same name dobara likhein to quantity aur amount khud combine ho jayega.</div>
+  </div>
+
+  <div class="card">
+    <div class="tools"><input id="s" type="search" placeholder="Search customer…"><button class="ghost" id="pr" type="button">Print</button></div>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>S.NO</th><th>CUSTOMER NAME</th><th class="n">QUANTITY</th><th class="n">RATE</th><th class="n">TOTAL AMOUNT</th><th class="n">PAID (DIYA)</th><th class="n">BAKAYA</th><th>DATE / TIME</th></tr></thead>
+        <tbody id="tb"></tbody>
+        <tfoot><tr><td></td><td>GRAND TOTAL</td><td class="n" id="gq">0</td><td></td><td class="n" id="ga">0</td><td class="n" id="gp">0</td><td class="n" id="gb">0</td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <div class="hint">Row par tap karein to us customer ki tamam entries dikhengi (delete bhi kar sakte hain).</div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var fmt=function(n){return (Math.round(n*100)/100).toLocaleString("en-PK",{maximumFractionDigits:2})};
+  function dt(t){if(!t)return"";var d=new Date(t);return d.toLocaleDateString("en-GB")+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:true})}
+  var rows=[],open={},store=null;
+
+  function norm(s){return s.trim().replace(/\s+/g," ").toLowerCase()}
+  function makeId(name){
+    var s=norm(name),h1=5381,h2=52711;
+    for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=((h1*33)^c)>>>0;h2=((h2*31)+c)>>>0}
+    return "c"+h1.toString(36)+h2.toString(36)+s.length;
+  }
+  function sums(c){var q=0,a=0,p=0,l=0;(c.entries||[]).forEach(function(e){if(e.t>l)l=e.t;if(e.k==="pay")p+=e.a;else{q+=e.q;a+=e.a}});return {q:q,a:a,p:p,b:a-p,l:l,r:q?a/q:0}}
+
+  /* ---------- storage: shared database, with local fallback ---------- */
+  function localStore(){
+    var K="alrehman_photostate_v1",m={};
+    try{m=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+    var cb=null;
+    function save(){try{localStorage.setItem(K,JSON.stringify(m))}catch(e){} if(cb)cb(list())}
+    function list(){return Object.keys(m).map(function(k){var o=m[k];o.id=k;return o})}
+    return {sync:false,
+      subscribe:function(f){cb=f;f(list())},
+      add:function(id,name,en){var c=m[id]||{name:name,created:Date.now(),entries:[]};c.entries.push(en);m[id]=c;save();return Promise.resolve()},
+      setEntries:function(id,en){m[id].entries=en;save();return Promise.resolve()},
+      remove:function(id){delete m[id];save();return Promise.resolve()}};
+  }
+  function dbStore(db){
+    var col=db.collection("customers");
+    return {sync:true,
+      subscribe:function(f,err){col.onSnapshot(function(s){f(s.docs.map(function(d){var o=d.data();o.id=d.id;return o}))},err)},
+      add:function(id,name,en){
+        var ref=db.doc("customers/"+id);
+        return ref.get().then(function(s){
+          var d=s.exists?s.data():{name:name,created:Date.now(),entries:[]};
+          var entries=(d.entries||[]).concat([en]);
+          return ref.set({name:d.name,created:d.created,entries:entries});
+        });
+      },
+      setEntries:function(id,en){var r=db.doc("customers/"+id);return r.get().then(function(s){var d=s.data();return r.set({name:d.name,created:d.created,entries:en})})},
+      remove:function(id){return db.doc("customers/"+id).delete()}};
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var q=norm($("s").value),tb=$("tb");
+    tb.textContent="";
+    var list=rows.slice().sort(function(a,b){return (a.created||0)-(b.created||0)});
+    var gq=0,ga=0,gp=0,n=0;
+    list.forEach(function(c){var t=sums(c);gq+=t.q;ga+=t.a;gp+=t.p});
+    list.forEach(function(c,i){
+      if(q&&norm(c.name).indexOf(q)<0)return;
+      var t=sums(c),tr=document.createElement("tr");tr.className="main";
+      [[i+1,""],[c.name,""],[fmt(t.q),"n"],[fmt(t.r),"n"],[fmt(t.a),"n"],[fmt(t.p),"n ok"],[fmt(t.b),"n"+(t.b>0?" bk":"")],[dt(t.l),"d"]].forEach(function(x){
+        var td=document.createElement("td");td.textContent=x[0];if(x[1])td.className=x[1];tr.appendChild(td)});
+      tr.onclick=function(){open[c.id]=!open[c.id];render()};
+      tb.appendChild(tr);n++;
+      if(open[c.id]){
+        var sr=document.createElement("tr");sr.className="sub";
+        var td=document.createElement("td");td.colSpan=8;
+        (c.entries||[]).forEach(function(e,k){
+          var d=document.createElement("div");d.className="entry";
+          var sp=document.createElement("span");
+          sp.textContent=dt(e.t)+"  —  "+(e.k==="pay"?"PAYMENT DIYA  —  "+fmt(e.a):(e.p?e.p+"  —  ":"")+"Qty "+fmt(e.q)+" × Rate "+fmt(e.r)+" = "+fmt(e.a));
+          if(e.k==="pay")sp.className="ok";
+          var b=document.createElement("button");b.className="del";b.type="button";b.textContent="Delete";
+          b.onclick=function(ev){ev.stopPropagation();
+            if(!confirm("Is entry ko delete karein?"))return;
+            var rest=c.entries.filter(function(_,j){return j!==k});
+            (rest.length?store.setEntries(c.id,rest):store.remove(c.id)).catch(werr)};
+          d.appendChild(sp);d.appendChild(b);td.appendChild(d)});
+        var all=document.createElement("button");all.className="del";all.type="button";all.textContent="Delete whole customer";
+        all.onclick=function(ev){ev.stopPropagation();if(confirm(c.name+" ka sara record delete karein?"))store.remove(c.id).catch(werr)};
+        td.appendChild(all);sr.appendChild(td);tb.appendChild(sr);
+      }
+    });
+    if(!n){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=8;td.className="empty";
+      td.textContent=list.length?"Koi customer nahi mila":"Abhi koi bill nahi. Upar se pehla bill add karein.";tr.appendChild(td);tb.appendChild(tr)}
+    $("gq").textContent=fmt(gq);$("ga").textContent=fmt(ga);$("gp").textContent=fmt(gp);$("gb").textContent=fmt(ga-gp);
+    var dl=$("names");dl.textContent="";
+    list.forEach(function(c){var o=document.createElement("option");o.value=c.name;dl.appendChild(o)});
+  }
+  function werr(){alert("Save nahi ho saka. Internet check karein aur dobara koshish karein.")}
+  function setStat(ok,txt){$("dot").className="dot "+(ok?"on":"off");$("stat").textContent=txt}
+
+  /* ---------- form ---------- */
+  function preview(){var a=(parseFloat($("q").value)||0)*(parseFloat($("r").value)||0);
+    var pd=parseFloat($("pd").value)||0;
+    $("pv").textContent="Total Amount: ";var b=document.createElement("b");b.textContent=fmt(a);$("pv").appendChild(b);
+    $("pv").appendChild(document.createTextNode("   |   Bakaya: "));var b2=document.createElement("b");b2.textContent=fmt(a-pd);$("pv").appendChild(b2)}
+  $("q").oninput=$("r").oninput=$("pd").oninput=preview;
+  function pick(){
+    var o=$("p").options[$("p").selectedIndex],isO=$("p").value==="__other";
+    $("oth").style.display=isO?"block":"none";
+    $("r").value=o.getAttribute("data-r")||"";
+    preview();
+    if(isO)$("po").focus();else if(!o.getAttribute("data-r"))$("r").focus();
+  }
+  $("p").onchange=pick;
+  pick();
+  $("s").oninput=render;
+  $("pr").onclick=function(){window.print()};
+  var busy=false;
+  $("f").onsubmit=function(e){
+    e.preventDefault();if(busy||!store)return;
+    var name=$("nm").value.trim().replace(/\s+/g," "),q=parseFloat($("q").value),r=parseFloat($("r").value);
+    if(!name||!(q>=0)||!(r>=0))return;
+    var part=$("p").value==="__other"?$("po").value.trim().replace(/\s+/g," "):$("p").value;
+    if(!part){$("po").focus();return}
+    var paid=parseFloat($("pd").value)||0,amt=Math.round(q*r*100)/100,id=makeId(name);
+    busy=true;
+    (amt>0||!(paid>0)?store.add(id,name,{t:Date.now(),p:part,q:q,r:r,a:amt}):Promise.resolve())
+      .then(function(){return paid>0?store.add(id,name,{t:Date.now(),k:"pay",p:"Payment",q:0,r:0,a:Math.round(paid*100)/100}):null})
+      .then(function(){var sel=$("p").value;$("f").reset();$("p").value=sel;pick();$("nm").focus()}).catch(werr)
+      .then(function(){busy=false});
+  };
+
+  function tick(){$("who").textContent=dt(Date.now())}
+  tick();setInterval(tick,1000*20);
+
+  /* ---------- start ---------- */
+  function start(s,txt,ok){
+    store=s;setStat(ok,txt);
+    store.subscribe(function(l){rows=l;render()},function(){setStat(false,"Sync error")});
+  }
+  render();
+  var done=false;
+  function fallback(why){if(done)return;done=true;start(localStore(),why+" — data sirf is device par save hoga",false)}
+  var timer=setTimeout(function(){fallback("Sync available nahi")},10000);
+  try{
+    if(window.claude&&claude.use){
+      claude.use("db").then(function(db){
+        if(done)return;clearTimeout(timer);
+        if(!db){fallback("Login nahi / sync off");return}
+        done=true;start(dbStore(db),"Live sync ON (mobile aur computer)",true);
+      }).catch(function(){fallback("Sync error")});
+    }else fallback("Sync available nahi");
+  }catch(e){fallback("Sync error")}
+})();
+</script>
 </body>
 </html>
